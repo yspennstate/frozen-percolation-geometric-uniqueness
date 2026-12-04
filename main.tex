@@ -1,0 +1,459 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pp}{\mathbb P}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[Uniqueness for frozen percolation with geometric freezing times]{Endogeny does not imply uniqueness for frozen
+percolation with geometric freezing times}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{60K35, 82B43, 60J80}
+\keywords{frozen percolation, recursive tree process, endogeny, binary tree}
+
+\begin{abstract}
+R\'ath, Swart and Sz\H{o}ke studied frozen percolation on the binary tree when freezing may happen only at the times
+$\Xi_\theta=\{1,\theta,\theta^2,\dots\}$, proved that the recursive tree process of burning times is endogenous exactly
+for $\theta\le\theta^*\approx0.636$, and asked whether endogeny implies almost sure uniqueness of solutions of the
+frozen percolation equation. We show that it does not: for every $\theta\in[1/2,1)$ the equation has two solutions,
+measurable with respect to the same innovations, that differ almost surely. We also prove their conjecture that
+solutions are almost surely unique for every $\theta<1/2$, and show uniqueness for any freezing set whose consecutive
+ratios are eventually at most $\beta$, for every $\beta<(\sqrt5-1)/4\approx0.309$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Frozen percolation was introduced by Aldous~\cite{Ald00}, who constructed it on the infinite 3-regular tree; see
+\cite[Section~1.1]{RSS} and the introduction of~\cite{RST}. Endogeny of
+a recursive tree process, the property that the process is a function of its innovations, was introduced by Aldous and
+Bandyopadhyay~\cite{AB05}. R\'ath, Swart and Terpai~\cite{RST} showed that the recursive tree process of frozen
+percolation on the oriented binary tree is not endogenous; equivalently, for Aldous's process on the 3-regular tree,
+whether a given edge freezes is not a measurable function of the activation times~\cite[Theorems~3 and~7]{RST}.
+
+We use the setting of R\'ath, Swart and Sz\H{o}ke~\cite{RSS}. Let $T$ be the rooted binary tree with root $\varnothing$;
+the children of a vertex $i$ are $i1$ and $i2$. Let $(\tau_i,\kappa_i)_{i\in T}$ be i.i.d., uniform on
+$[0,1]\times\{1,2\}$. A vertex with $\kappa_i=2$ is a \emph{branching point}; one with $\kappa_i=1$ is an \emph{internal
+point}, with \emph{legal child} $i1$ and \emph{activation time} $\tau_i$. For $A\subseteq T$ write $i\xrightarrow{A}\infty$
+if there is an infinite path $i=j_0,j_1,\dots$ in $A$ in which each $j_{k+1}$ is a legal child of $j_k$ (both children
+are legal at a branching point). Put
+\[
+T_t=\{i:\kappa_i=2\}\cup\{i:\kappa_i=1,\ \tau_i\le t\}\qquad(0\le t\le1).
+\]
+For a closed set $\Xi\subseteq(0,1]$ of possible freezing times, a random set $F\subseteq T$ \emph{solves the frozen
+percolation equation} if
+\begin{equation}\label{eq:fpe}
+i\in F\iff\kappa_i=1\ \text{and}\ i1\xrightarrow{T_t\setminus F}\infty\ \text{for some}\ t\in\Xi\cap(0,\tau_i]
+\end{equation}
+\cite[(1.3)]{RSS}. Solutions are \emph{almost surely unique} if any two solutions $F,F'$ defined on the same
+innovations satisfy $F=F'$ almost surely \cite[Section~1.4]{RSS}.
+
+R\'ath, Swart and Sz\H{o}ke showed that solutions always exist and studied the recursive tree process (RTP) of burning
+times attached to the equation; endogeny of this RTP is equivalent to almost sure uniqueness among solutions that are
+stationary, adapted and respect the tree structure~\cite[Lemma~7]{RSS}. For the geometric sets
+$\Xi_\theta=\{\theta^k:k\ge0\}$ they proved that the RTP is endogenous for $0<\theta\le\theta^*$ and not for
+$\theta^*<\theta\le1$, where $\theta^*\approx0.636$~\cite[Lemma~8 and Theorem~9]{RSS}, and they asked:
+
+\begin{quote}
+\emph{Question 1} \cite{RSS}. Does endogeny of the RTP $(\omega_i,Y_i)_{i\in T}$ imply almost sure uniqueness of
+solutions to the frozen percolation equation (1.3)?
+\end{quote}
+Their equation (1.3) is~\eqref{eq:fpe} here. In their words, the question is whether in part~(ii) of Lemma~7 one can remove the conditions that the two solutions
+are stationary, adapted, and respect the tree structure~\cite[Section~1.4]{RSS}; so it is answered by solutions that
+are measurable functions of the innovations but need not have these properties.
+
+They also defined the alternating iterates $F_0=\varnothing$, $F_{k+1}=\{i:\kappa_i=1,\ i1\xrightarrow{T_t\setminus
+F_k}\infty\text{ for some }t\in\Xi\cap(0,\tau_i]\}$, observed that every solution lies between $F_{2n}$ and $F_{2n+1}$,
+that $F_2=\varnothing$ almost surely if and only if $\theta\ge1/2$, and conjectured that for $\theta<1/2$ the limits of
+the two sequences agree and solutions are almost surely unique~\cite[(1.20)--(1.22) and the paragraph after]{RSS}. They
+note that this conjecture would not settle Question~1, because $\theta^*>1/2$.
+
+\begin{theorem}\label{thm:nonunique}
+Let $1/2\le\theta<1$ and $\Xi=\Xi_\theta$. There are two solutions $F,F'$ of~\eqref{eq:fpe}, each a measurable function
+of the innovations, such that almost surely $\varnothing\xrightarrow{T_1\setminus F}\infty$ while
+$\varnothing\xrightarrow{T_1\setminus F'}\infty$ fails. In particular $F\neq F'$ almost surely, and for
+$1/2\le\theta\le\theta^*$ the answer to Question~1 is negative.
+\end{theorem}
+
+\begin{theorem}\label{thm:unique}
+Let $0<\theta<1/2$ and $\Xi=\Xi_\theta$. Then $\bigcup_nF_{2n}=\bigcap_nF_{2n+1}$ almost surely, and solutions
+of~\eqref{eq:fpe} are almost surely unique.
+\end{theorem}
+
+The two theorems together say that, among geometric freezing sets, almost sure uniqueness holds exactly for
+$\theta<1/2$, which is exactly when the first nontrivial iterate $F_2$ is not almost surely empty. The proof of
+Theorem~\ref{thm:unique} also gives a condition for sets that are not geometric.
+
+\begin{theorem}\label{thm:ratio}
+Let $\Xi=\{t_1>t_2>\dots\}$ with $t_1\le1$ and $t_k\downarrow0$, and suppose that $t_{k+1}/t_k\le\beta$ for all large $k$,
+where $0<\beta<(\sqrt5-1)/4$. Then solutions of~\eqref{eq:fpe} are almost surely unique.
+\end{theorem}
+
+The condition $\beta<(\sqrt5-1)/4\approx0.309$ is exactly $2\sqrt{1-2\beta}-1>\beta/(1+\beta)$: at
+$\beta=(\sqrt5-1)/4$ one has $\sqrt{1-2\beta}=(\sqrt5-1)/2$ and both sides equal $\sqrt5-2$, and the left side
+decreases while the right side increases in $\beta$.
+
+The idea behind Theorem~\ref{thm:nonunique} is that for $\theta\ge1/2$ nothing percolates after the first round of
+freezing is removed (Lemma~\ref{lem:extinct}), so a solution is free to decide, vertex by vertex from the root down,
+whether a vertex will burn and at which freezing time, provided the decision is passed on along one designated ray. The
+two solutions differ in this decision at the root. Theorem~\ref{thm:unique} follows the alternating iterates: we
+compare the probabilities that the upper and lower iterates percolate at each freezing time, and show with an explicit
+quadratic comparison that for $\theta<1/2$ the upper and lower probabilities coincide.
+
+Section~\ref{sec:prelim} collects facts about raw percolation, Section~\ref{sec:nonunique} proves
+Theorem~\ref{thm:nonunique}, and Section~\ref{sec:unique} proves Theorems~\ref{thm:unique} and~\ref{thm:ratio}.
+The symbols are listed in Appendix~\ref{app:symbols}.
+
+\section{Raw percolation}\label{sec:prelim}
+
+We write $\Pp$ for the law of the innovations. For $i\in T$ and $0<t\le1$ let $H_i(t)$ be the event $i\xrightarrow{T_t}\infty$ (percolation with nothing frozen). It
+depends only on the innovations in the subtree of $i$, and these events are independent over disjoint subtrees.
+
+\begin{lemma}\label{lem:raw}
+$\Pp(H_i(t))=t$.
+\end{lemma}
+
+\begin{proof}
+Let $y_n$ be the probability that the subtree of $i$ contains an open legal path of length $n$ in $T_t$. Then
+$y_0=1$ and $y_{n+1}=\phi(y_n)$ with $\phi(y)=\tfrac12(2y-y^2)+\tfrac12ty$, since a branching point needs one of two
+independent children and an internal point needs $\tau_i\le t$ and its legal child. The map $\phi$ is increasing on
+$[0,1]$ with fixed points $0$ and $t$, so $y_n\downarrow t$. By finite branching, $H_i(t)$ is the decreasing limit of
+these path events.
+\end{proof}
+
+For $0<v\le1$ let $r(v)=\max(\Xi\cap(0,v])$ (the last freezing time not after $v$; $r(v)=0$ if there is none). All
+freezing sets in this paper are countable, so almost surely no activation time is $0$ or an element of $\Xi$.
+
+\section{Proof of Theorem~\ref{thm:nonunique}}\label{sec:nonunique}
+
+Let $s_j=\theta^j$, so $\Xi_\theta=\{s_0,s_1,\dots\}$, and let
+$F_1=\{i:\kappa_i=1,\ H_{i1}(r(\tau_i))\}$ be the first iterate (monotonicity of $H$ in $t$, and the fact that
+$\Xi\cap(0,\tau_i]$ has a largest element, show this agrees with the definition above).
+
+\begin{lemma}\label{lem:extinct}
+Let $\theta\ge1/2$. Almost surely there is no $i\in T$ with $i\xrightarrow{T_1\setminus F_1}\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $L_i$ be the event $i\xrightarrow{T_1\setminus F_1}\infty$ and $a_j=\Pp(L_i\setminus H_i(s_j))$, $j\ge1$. We decompose
+according to the type of $i$. At a branching point, $L_i\setminus H_i(s_j)$ means that neither child has $H(s_j)$ and at
+least one child has $L$; with $q=1-s_j$ and the independence of the children, its probability is $q^2-(q-a_j)^2=2qa_j-
+a_j^2$. At an internal point with activation time $v$, $i\notin F_1$ means $H_{i1}(r(v))^c$. If $v\le s_j$, then
+$H_i(s_j)^c$ means $H_{i1}(s_j)^c$, which implies $H_{i1}(r(v))^c$, and the event is $L_{i1}\setminus H_{i1}(s_j)$, of
+probability $a_j$. If $s_{h}<v\le s_{h-1}$ with $1\le h\le j$, then $H_i(s_j)$ fails because $i$ is not active at $s_j$,
+$r(v)=s_h$, and the event is $L_{i1}\setminus H_{i1}(s_h)$, of probability $a_h$. Averaging over the type and $v$,
+\[
+a_j=\tfrac12(2(1-s_j)a_j-a_j^2)+\tfrac12\Bigl(s_ja_j+\sum_{h=1}^{j}(s_{h-1}-s_h)a_h\Bigr),
+\]
+that is,
+\begin{equation}\label{eq:A}
+a_j^2+(2s_j-s_{j-1})a_j=\sum_{h=1}^{j-1}(s_{h-1}-s_h)a_h .
+\end{equation}
+For $\theta\ge1/2$ the coefficient $2s_j-s_{j-1}=s_{j-1}(2\theta-1)$ is nonnegative. For $j=1$ the right side is $0$, and
+the nonnegative root of~\eqref{eq:A} is $a_1=0$; inductively every $a_j=0$. Hence
+$\Pp(L_i)\le\Pp(H_i(s_j))+a_j=s_j$ for every $j$, and $\Pp(L_i)=0$. Take the union over the countably many vertices.
+\end{proof}
+
+\begin{lemma}\label{lem:marks}
+Almost surely the following holds for every vertex $i$ and every $y\in\Xi_\theta$ with $H_i(y)$: the path that starts at
+$i$ and always moves to the first legal child with $H(y)$ meets infinitely many internal points with activation time in
+$(\theta y,y)$.
+\end{lemma}
+
+\begin{proof}
+Condition on $H_i(y)$. The probability that $i$ is internal with $\tau_i\in(\theta y,y)$ and $H_{i1}(y)$ is
+$\tfrac12(1-\theta)y\cdot y$, so given $H_i(y)$ the current vertex has the required mark with probability
+$(1-\theta)y/2$. Let $j_0=i,j_1,\dots$ be the path. Conditionally on everything revealed up to step $k$ (the innovations
+at $j_0,\dots,j_k$, the choices made, and the subtrees that branch off the path), the subtree at $j_{k+1}$ has the law
+of a subtree conditioned on $H(y)$: at a branching point the choice of the first surviving child uses only the survival
+indicators of the two independent subtrees, and at an internal point the legal child is conditioned on $H(y)$. So the
+marks along the path are independent Bernoulli variables with parameter $(1-\theta)y/2$, and the probability of no mark
+in $m$ steps is $(1-(1-\theta)y/2)^m\to0$. Hence the path from $i$ meets such a mark almost surely; since the path from
+$j_k$ is the tail of the path from $i$, applying this to every $j_k$ (countably many vertices and values $y$) gives
+infinitely many marks.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nonunique}]
+Work on the almost sure event of Lemmas~\ref{lem:extinct} and~\ref{lem:marks}, on which also $H_\varnothing(1)$ holds
+(Lemma~\ref{lem:raw}). We assign to every vertex a label $Y_i\in\Xi_\theta\cup\{\infty\}$ such that a finite label $y$
+is given only when $H_i(y)$ holds. The root gets $Y_\varnothing=1$ for the solution $F$ and $Y_\varnothing=\infty$ for
+$F'$. Given the label of $i$, the labels of its children are:
+\begin{itemize}
+\item $Y_i=\infty$, branching: both children get $\infty$.
+\item $Y_i=\infty$, internal: if $i\in F_1$, the legal child gets $r(\tau_i)$ (allowed, since $H_{i1}(r(\tau_i))$); otherwise
+it gets $\infty$.
+\item $Y_i=y<\infty$, branching: the first child with $H(y)$ gets $y$ (one exists since $H_i(y)$), the other gets $\infty$.
+\item $Y_i=y<\infty$, internal: the legal child gets $y$ (allowed, since $H_i(y)$ forces $\tau_i\le y$ and $H_{i1}(y)$).
+\item Every illegal child gets $\infty$.
+\end{itemize}
+Each $Y_i$ is determined by finitely many decisions along the path from the root, each a measurable function of the
+innovations. Define $F=\{i:\kappa_i=1,\ Y_{i1}\le\tau_i\}$.
+
+\emph{Claim: for every $i$ and every $t\in\Xi_\theta$, $i\xrightarrow{T_t\setminus F}\infty$ if and only if $Y_i\le t$.}
+
+Let $Y_i=\infty$. A legal path from $i$ in $T_1\setminus F$ stays among vertices labelled $\infty$: from such a vertex
+the labels pass on unchanged, except below an internal point $j\in F_1$, which lies in $F$ because its legal child is
+labelled $r(\tau_j)\le\tau_j$. So the path avoids $F_1$, and an infinite such path would contradict
+Lemma~\ref{lem:extinct}. Hence $i$ does not percolate at any time.
+
+Let $Y_i=y<\infty$ and follow the designated path: at each vertex move to the child that received $y$. Each internal point
+$j$ on it has $\tau_j\le y$ and $Y_{j1}=y>\tau_j$ (since $\tau_j\neq y$), so $j\in T_y\setminus F$; branching points
+are in every $T_t$ and never in $F$. Hence $i$ percolates in $T_y\setminus F$, and in $T_t\setminus F$ for every $t\ge y$.
+Conversely let $t\in\Xi_\theta$, $t<y$, so $t\le\theta y$. A legal path from $i$ in $T_t\setminus F$ that leaves the
+designated path enters a vertex labelled $\infty$, which by the first case does not percolate in $T_1\setminus F$, so
+the path is finite. The designated path itself
+contains, by Lemma~\ref{lem:marks}, an internal point with activation time in $(\theta y,y)$, which is not in $T_t$. So
+$i$ does not percolate at time $t$. This proves the claim.
+
+Now let $i$ be internal. By the claim, $i1$ percolates in $T_t\setminus F$ for some $t\in\Xi_\theta\cap(0,\tau_i]$ if and
+only if $Y_{i1}\le t\le\tau_i$ for such a $t$; since finite labels are elements of $\Xi_\theta$, this holds exactly when
+$Y_{i1}\le\tau_i$, that is, when $i\in F$. So $F$ solves~\eqref{eq:fpe}, and so does $F'$. By the claim at the root,
+$\varnothing$ percolates in $T_1\setminus F$ and not in $T_1\setminus F'$.
+\end{proof}
+
+\begin{remark}
+Neither solution is stationary. Under $F$ the root percolates at time $1$ almost surely, while the vertex $2$, an
+illegal child or the second child of a branching root, is labelled $\infty$ and never percolates; under $F'$ the root
+never percolates at time $1$, while the vertex $1$ does with positive probability (when the root is internal and lies in
+$F_1$, its legal child is labelled $r(\tau_\varnothing)$). Lemma~7 of R\'ath, Swart and Sz\H{o}ke~\cite{RSS} shows that in
+the endogenous range at least one of two almost surely different solutions must fail to be stationary, adapted, or to
+respect the tree structure. The construction uses $\theta\ge1/2$ only through Lemma~\ref{lem:extinct}. That lemma
+extends the statement $F_2=\varnothing$ of~\cite{RSS}, which involves only freezing times $t\le\tau_i<1$, to the
+freezing time $1$, which the root label $Y_\varnothing=1$ needs.
+\end{remark}
+
+\section{Proof of Theorems~\ref{thm:unique} and~\ref{thm:ratio}}\label{sec:unique}
+
+Let $\Xi$ be any freezing set as in the theorems and $F_k$ the alternating iterates. For a freezing time $t$ let
+$U_{j,i}(t)$ be the event $i\xrightarrow{T_t\setminus F_{2j}}\infty$ and $L_{j,i}(t)$ the event
+$i\xrightarrow{T_t\setminus F_{2j+1}}\infty$. By~\cite[(1.21)]{RSS} the events $U_{j,i}(t)$ decrease and $L_{j,i}(t)$
+increase in $j$; let $U_i(t)$ and $L_i(t)$ be their limits. Then $L_i(t)\subseteq U_i(t)\subseteq H_i(t)$, the event that
+$i$ percolates at time $t$ in any solution lies between $L_i(t)$ and $U_i(t)$ by~\cite[(1.22)]{RSS}, both events increase
+in $t$, and both depend only on the innovations in the subtree of $i$. Put $u_t=\Pp(U_i(t))$ and $l_t=\Pp(L_i(t))$.
+
+\begin{lemma}\label{lem:recursion}
+For an internal point $i$ and a freezing time $t$, up to null sets,
+\[
+U_i(t)=\{\tau_i\le t\}\cap U_{i1}(t)\cap L_{i1}(r(\tau_i))^c,\qquad
+L_i(t)=\{\tau_i\le t\}\cap L_{i1}(t)\cap U_{i1}(r(\tau_i))^c,
+\]
+and at a branching point $U_i(t)=U_{i1}(t)\cup U_{i2}(t)$, $L_i(t)=L_{i1}(t)\cup L_{i2}(t)$. Consequently
+\begin{equation}\label{eq:upper}
+u_t(t-u_t)=\int_0^tl_{r(v)}\,dv .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At the iterate $F_{2j+2}$, an internal point $i$ is frozen exactly when $i1$ percolates in $T_s\setminus F_{2j+1}$ at
+some freezing time $s\le\tau_i$, which by monotonicity in $s$ is the event $L_{j,i1}(r(\tau_i))$; and an open legal path
+from $i$ at time $t$ through $i$ exists exactly when $i$ is active and not frozen and its legal child percolates. The
+same holds with the roles of the two parities exchanged. These are finite Boolean combinations of the events at the
+children, so they pass to the monotone limits in $j$. For~\eqref{eq:upper}: since $L_{i1}(r)\subseteq U_{i1}(t)$ for
+$r\le t$, the internal contribution to $u_t$ is $\frac12(tu_t-\int_0^tl_{r(v)}dv)$ and the branching contribution is
+$\frac12(2u_t-u_t^2)$; summing and rearranging gives~\eqref{eq:upper}.
+\end{proof}
+
+\begin{lemma}\label{lem:certificate}
+Let $s<t$ be consecutive freezing times with $t>2s$. Then $\Pp(L_i(t)\setminus U_i(s))\ge t-2s$ and
+$l_t\ge\sqrt{t(t-2s)}$.
+\end{lemma}
+
+\begin{proof}
+Consider legal paths from $i$ in $T_t$ all of whose vertices lie outside $H(s)$. At an internal point $j$ on such a path
+the legal child has no raw percolation at $s$, so it cannot percolate at any freezing time $\le r(\tau_j)\le s$ in any
+iterate, and $j$ is never frozen; hence such a path is open at time $t$ in every iterate and its starting point lies in
+$L_i(t)$, and also outside $U_i(s)\subseteq H_i(s)$. Let $b_n$ be the probability of such a path of length $n$ that ends
+outside $H(s)$. Then $b_0=1-s$ and $b_{n+1}=\frac12(2(1-s)b_n-b_n^2)+\frac12tb_n$; the map is increasing on $[0,1-s]$
+with fixed points $0$ and $t-2s$, so $b_n\downarrow t-2s$, which proves the first bound. For the second, let $w$ be the
+probability that $i$ starts an infinite legal path in $T_t$ through vertices that are branching points or internal points
+whose legal child lies outside $H(s)$; such a path is again open in every odd iterate. A path of this kind that starts
+outside $H(s)$ stays outside $H(s)$: a branching point outside $H(s)$ has both children outside $H(s)$, since
+$H_j(s)=H_{j1}(s)\cup H_{j2}(s)$ there, and an internal point on the path has its legal child outside $H(s)$ by
+definition. So for the legal child of an internal root, the event of starting such a path is exactly the event of the
+first part, of probability $t-2s$, and the branch equation for $w$ is $w=\frac12(2w-w^2)+\frac12t\,(t-2s)$. Its
+positive solution is $w=\sqrt{t(t-2s)}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unique}]
+Let $\Xi=\Xi_\theta$ with $\theta<1/2$. Put $h=\theta/(1+\theta)$, $p=1-h$ and $u=\sup_tu_t/t\le1$. The canonical
+solution of~\cite{RSS} percolates at time $t$ with probability $pt$~\cite[(1.18)]{RSS}; it may live on an extended
+probability space, but the sandwich~\cite[(1.22)]{RSS} is pathwise, so it lies between the bounds and $u\ge p$. For freezing times $s<t$ let $a(s,t)=\Pp(L_i(t)\setminus U_i(s))$. Decomposing at the root as in
+Lemma~\ref{lem:extinct}, using Lemma~\ref{lem:recursion}, gives
+\[
+a(s,t)^2+(2u_s-s)a(s,t)=\int_s^ta(r(v),t)\,dv .
+\]
+Fix $t$ and write $A_j=a(\theta^jt,t)/t$ for $j\ge1$. Separating the last interval on the right,
+\begin{equation}\label{eq:five}
+A_j^2-\bigl(\theta^{j-1}-2u_{\theta^jt}/t\bigr)A_j=\sum_{m=1}^{j-1}(1-\theta)\theta^{m-1}A_m .
+\end{equation}
+The coefficient in brackets is at least $\theta^{j-1}(1-2u\theta)>0$, and by Lemma~\ref{lem:certificate} $A_1>0$, so
+every $A_j$ is the larger root of its equation and the right sides are positive. Let $g_j$ solve~\eqref{eq:five} with
+the bracket replaced by $\theta^{j-1}(1-2u\theta)$ and the $A_m$ by $g_m$, taking the larger root. The larger root
+increases with the bracket and with the right side, so $A_j\ge g_j$. The $g_j$ do not depend on $t$ and are bounded by $1$
+(as $g_j\le A_j\le1$). The right sides $S_j=\sum_{m<j}(1-\theta)\theta^{m-1}g_m$ increase to a limit $S$ and the brackets
+tend to $0$, so $g_j\to G=\sqrt S$, that is, $G^2=\sum_{m\ge1}(1-\theta)\theta^{m-1}g_m$. Since
+$l_t\ge\Pp(L_i(t)\setminus U_i(\theta^jt))=tA_j\ge tg_j$ for every $j$, we get $l_t\ge Gt$. In~\eqref{eq:upper} use $l_{r(v)}\ge Gr(v)$ and
+$\int_0^tr(v)\,dv=ht^2$ (for $t\in\Xi_\theta$), and let $u_t/t\to u$ along a sequence:
+\begin{equation}\label{eq:seven}
+u(1-u)\ge hG .
+\end{equation}
+
+Suppose $u>p$; we show $G>u(1-u)/h$, contradicting~\eqref{eq:seven}. If $u=1$ this is $G>0$, which holds since
+$G^2\ge(1-\theta)g_1$ and $g_1=1-2\theta>0$. Otherwise write $u=p+hz$ with $0<z<1$ and set
+\[
+B=(1-z)u=\frac{u(1-u)}h,\qquad \gamma=(1-z)(p+2hz),\qquad b(s)=B-\gamma s .
+\]
+Then $b>0$ on $[0,\theta]$ because $u-\theta(p+2hz)=p(1-\theta)+hz(1-2\theta)>0$, and we claim $g_j\ge b(\theta^j)$
+for all $j$. For $s=\theta^j$ one has $\int_s^1b(r(w))\,dw=B(1-s)-\gamma h(1-s^2)$, so by induction it suffices that
+\[
+R(s)=b(s)^2+(2u-1)s\,b(s)-B(1-s)+\gamma h(1-s^2)\le0\qquad(0\le s\le\theta):
+\]
+then $b(\theta^j)$ is below the larger root of the $j$-th comparison equation, with the term of the last interval moved
+to the left. $R$ is a quadratic in $s$; its Bernstein coefficients on $[0,\theta]$ are $c_0=R(0)=B^2-B+\gamma h$,
+$c_1=c_0+\theta B(u-\gamma)$ and $c_2=R(\theta)$. Expanding,
+\[
+R(\theta)=b(\theta)\bigl(b(\theta)+2u\theta-1\bigr),\qquad 1-2u\theta-b(\theta)=(1-2\theta)zu>0,
+\]
+so $c_2<0$, and $u-\gamma=z(1-2h+2hz)>0$. With $x=1/h-3>0$,
+\[
+-\frac{p\,c_1}{z(1-z)}=\frac{x^3+(2z+4)x^2+(z^2+4z+4)x+z}{(3+x)^3}>0,
+\]
+so $c_0<c_1<0$. These identities are checked symbolically by the script \texttt{identities.py}. All three Bernstein
+coefficients are negative, hence $R\le0$ on $[0,\theta]$ and $g_j\ge b(\theta^j)$. Then
+$G^2=\sum(1-\theta)\theta^{m-1}g_m\ge\int_0^1b(r(w))\,dw=B-\gamma h>B^2$, the last step being $c_0<0$. So $G>B$,
+contradicting~\eqref{eq:seven}. Therefore $u=p$.
+
+With $u=p$ (that is, $z=0$, so $B=\gamma=p$) the comparison holds with equality: $b(s)=p(1-s)$ solves the comparison equations exactly and
+$g_1=1-2p\theta=p(1-\theta)$, so $G=p$ and $pt\le l_t\le u_t\le pt$ for every freezing time $t$. As $L_i(t)\subseteq
+U_i(t)$, the two events agree almost surely, simultaneously for all vertices and freezing times. Every solution
+percolates exactly on this common event, and an internal point is frozen in a solution exactly when its legal child
+percolates at time $r(\tau_i)$. So all solutions agree almost surely, and so do $\bigcup F_{2n}$ and $\bigcap F_{2n+1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ratio}]
+Choose $K$ such that $t_{k+1}\le\beta t_k$ for all $k\ge K$, and let $d_t=u_t-l_t$ for freezing times $t\le t_K$. By
+Lemma~\ref{lem:certificate}, $l_t\ge t\sqrt{1-2\beta}$ for these $t$. By Lemma~\ref{lem:recursion}, at an internal point
+\[
+U_i(t)\setminus L_i(t)\subseteq\{\tau_i\le t\}\cap\Bigl[\bigl(U_{i1}(t)\setminus L_{i1}(t)\bigr)\cup
+\bigl(U_{i1}(r(\tau_i))\setminus L_{i1}(r(\tau_i))\bigr)\Bigr],
+\]
+and at a branching point $\Pp(U_i(t)\setminus L_i(t))=(2u_t-u_t^2)-(2l_t-l_t^2)=d_t(2-u_t-l_t)$. Hence
+$d_t\le\frac12d_t(2-u_t-l_t)+\frac12\bigl(td_t+\int_0^td_{r(v)}\,dv\bigr)$, that is,
+\[
+(u_t+l_t-t)\,d_t\le\int_0^td_{r(v)}\,dv .
+\]
+For consecutive freezing times $s<s'$ in the range, $s(s'-s)\le\frac{\beta}{1+\beta}(s'^2-s^2)$ because $s/s'\le\beta$, and
+summing gives $\int_0^tr(v)\,dv\le\frac{\beta}{1+\beta}t^2$. With $D=\sup_{t\le t_K}d_t/t\le1$ and $u_t+l_t\ge2l_t$, this
+gives $(2\sqrt{1-2\beta}-1)D\le\frac{\beta}{1+\beta}D$, so $D=0$, and $U_i(t)=L_i(t)$ almost surely for every freezing
+time $t\le t_K$.
+
+The remaining freezing times $t_{K-1}>\dots>t_1$ are finitely many, and we argue with solutions directly. Let $F$ be any
+solution. For $t\le t_K$, the event that $i$ percolates in $T_t\setminus F$ lies between $L_i(t)$ and $U_i(t)$, so it
+equals the common event $E_i(t)=U_i(t)$ almost surely. Suppose that for every solution and every vertex, percolation in
+$T_s\setminus F$ equals $E_i(s)$ almost surely for all freezing times $s\le t_k$, for some $k\le K$. By~\eqref{eq:fpe},
+an internal point $j$ with $\tau_j<t_{k-1}$ lies in $F$ exactly when $j1\in E(r(\tau_j))$, which is the same for all
+solutions; internal points with $\tau_j>t_{k-1}$ are not in $T_{t_{k-1}}$, and $\tau_j=t_{k-1}$ has probability zero.
+So $T_{t_{k-1}}\setminus F$, and with it the event that $i$ percolates in it, is the same for all solutions; call it
+$E_i(t_{k-1})$. After finitely many steps, every solution satisfies $F=\{j:\kappa_j=1,\ j1\in E(r(\tau_j))\}$ almost
+surely, so solutions are almost surely unique.
+
+If $K=1$, the argument above gives $U_i(t)=L_i(t)$ for all $t$, and $\bigcup F_{2n}=\bigcap F_{2n+1}$ follows as in
+Theorem~\ref{thm:unique}. Otherwise we do not know whether this holds. At $t=t_{K-1}$, for example, $u_t$ and $l_t$
+are both roots of $x^2-tx+\int_0^t u_{r(v)}\,dv=0$ (since $U_i(r)=L_i(r)\subseteq L_i(t)$ for $r\le t_K$), and we
+cannot exclude $l_t=t-u_t$.
+\end{proof}
+
+\section*{Code and data availability}
+The paper uses no data. The script \texttt{identities.py} in the repository
+\url{https://github.com/yspennstate/frozen-percolation-geometric-uniqueness} checks the algebraic identities of
+Section~\ref{sec:unique} symbolically; it needs Python~3 with SymPy.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of a broader research project on the use of AI systems in mathematics. On 2--3 December 2026 Codex
+agents (OpenAI, model gpt-6.2-astra), working on a list of open problems, proposed the uniqueness proof for
+$\theta<1/2$, the two-solution construction for $\theta\ge1/2$ and the ratio condition, with numerical checks; two
+other Codex agents audited these arguments against~\cite{RSS} and found no error. In December 2026 Claude Opus~5.5
+agents (Anthropic), working in Claude Code, re-derived the arguments against the source, checked the algebraic
+identities symbolically, wrote the proofs out and wrote the paper; one separate Claude agent then refereed it and read the revisions. Frozen
+percolation is due to Aldous~\cite{Ald00} and endogeny to Aldous and Bandyopadhyay~\cite{AB05}. The model with
+restricted freezing times, the iterates, the endogeny result, Question~1 and the conjecture are due to R\'ath, Swart and Sz\H{o}ke~\cite{RSS};
+Theorems~\ref{thm:nonunique}, \ref{thm:unique} and~\ref{thm:ratio} are, as far as we know, new. The author chose the
+line of problems and directed the work, and is responsible for every mathematical claim in the paper, for any remaining
+error, and for decisions concerning its dissemination.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+\begin{center}
+\begin{tabular}{p{0.22\linewidth}p{0.7\linewidth}}
+\toprule
+$T$, $\varnothing$, $i1$, $i2$ & the binary tree, its root, the children of $i$\\
+$\tau_i$, $\kappa_i$ & activation time and number of legal children\\
+$T_t$, $\Xi$, $\Xi_\theta$, $s_j$ & active vertices at time $t$, freezing times, $\{\theta^k\}$, $s_j=\theta^j$\\
+$F$, $F_k$ & a solution of~\eqref{eq:fpe}, the alternating iterates\\
+$H_i(t)$ & raw percolation from $i$ in $T_t$\\
+$r(v)$ & the last freezing time not after $v$\\
+$L_i$, $a_j$ & percolation after removing $F_1$, and $\Pp(L_i\setminus H_i(s_j))$ (Section~\ref{sec:nonunique})\\
+$Y_i$ & the label of $i$ in the construction\\
+$U_i(t)$, $L_i(t)$, $u_t$, $l_t$ & limits of the upper and lower events and their probabilities (Section~\ref{sec:unique})\\
+$h$, $p$, $u$, $G$, $g_j$, $A_j$ & $\theta/(1+\theta)$, $1-h$, $\sup u_t/t$, the comparison limit and sequences\\
+$B$, $\gamma$, $b$, $R$, $z$, $x$ & quantities of the quadratic comparison\\
+$c_0$, $c_1$, $c_2$ & Bernstein coefficients of $R$ on $[0,\theta]$\\
+$\beta$, $K$, $d_t$, $D$, $E_i(t)$ & the ratio bound, the index from which it holds, $u_t-l_t$, $\sup d_t/t$, the common
+percolation event\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{Ald00} D.~J.~Aldous, \emph{The percolation process on a tree where infinite clusters are frozen}, Math. Proc.
+Cambridge Philos. Soc. \textbf{128} (2000), 465--477, \url{https://doi.org/10.1017/S0305004199004326}.
+\bibitem{AB05} D.~J.~Aldous and A.~Bandyopadhyay, \emph{A survey of max-type recursive distributional equations}, Ann.
+Appl. Probab. \textbf{15} (2005), 1047--1110, \url{https://doi.org/10.1214/105051605000000142}, \arxiv{math/0401388}.
+\bibitem{RST} B.~R\'ath, J.~M.~Swart and T.~Terpai, \emph{Frozen percolation on the binary tree is nonendogenous}, Ann.
+Probab. \textbf{49} (2021), 2272--2316, \url{https://doi.org/10.1214/21-AOP1507}, \arxiv{1910.09213}.
+\bibitem{RSS} B.~R\'ath, J.~M.~Swart and M.~Sz\H{o}ke, \emph{A phase transition between endogeny and nonendogeny},
+Electron. J. Probab. \textbf{27} (2022), \url{https://doi.org/10.1214/22-EJP872}, \arxiv{2103.14408}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,11 @@
+OK   B = u(1-u)/h
+OK   R(theta) = b(theta)(b(theta)+2u theta-1)
+OK   1-2u theta-b(theta) = (1-2theta)zu
+OK   u-v = z(1-2h+2hz)
+OK   -pM/(z(1-z)) = (x^3+...)/(3+x)^3
+OK   Bernstein: R(0) = A0
+OK   Bernstein middle coefficient
+OK   int_0^1 r = theta/(1+theta) at theta = 1/3
+OK   int_0^1 r = theta/(1+theta) at theta = 2/5
+OK   int_0^1 r = theta/(1+theta) at theta = 1/2
+OK   int_0^1 r = theta/(1+theta) at theta = 5/8
