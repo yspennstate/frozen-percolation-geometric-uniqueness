@@ -2,6 +2,8 @@
 
 Yitzchak Shmalo, December 2026.
 
+DOI: https://doi.org/10.5281/zenodo.24822378
+
 Rath, Swart and Szoke studied frozen percolation on the binary tree when freezing may happen only at the times
 1, theta, theta^2, ..., proved that the recursive tree process of burning times is endogenous exactly for
 theta <= theta* (about 0.636), and asked whether endogeny implies almost sure uniqueness of solutions of the frozen
